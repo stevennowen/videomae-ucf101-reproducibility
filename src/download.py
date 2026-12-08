@@ -1,7 +1,10 @@
 import os
+import ssl
 import subprocess
 from pathlib import Path
-from urllib.request import urlretrieve
+from urllib.request import urlopen
+
+import certifi
 
 UCF_URL = "https://www.crcv.ucf.edu/data/UCF101"
 ARCHIVES = ("UCF101.rar", "UCF101TrainTestSplits-RecognitionTask.zip")
@@ -32,15 +35,22 @@ def prepare_ucf101(data_dir: Path) -> tuple[Path, Path]:
 
 
 def _download(url: str, target: Path) -> None:
+    # The Windows certificate store may lack the root that signs the UCF server.
+    context = ssl.create_default_context()
+    context.load_verify_locations(certifi.where())
+
     partial = target.with_name(f"{target.name}.part")
-    shown = -5
+    received, shown = 0, -5
+    with urlopen(url, context=context) as response, partial.open("wb") as file:
+        total = int(response.headers["Content-Length"])
+        while chunk := response.read(1 << 20):
+            file.write(chunk)
+            received += len(chunk)
+            percent = 100 * received // total
+            if percent >= shown + 5:
+                shown = percent
+                print(f"{target.name}  {percent}%")
 
-    def report(blocks: int, block_size: int, total: int) -> None:
-        nonlocal shown
-        percent = min(100, 100 * blocks * block_size // total)
-        if percent >= shown + 5:
-            shown = percent
-            print(f"{target.name}  {percent}%")
-
-    urlretrieve(url, partial, report)
+    if received != total:
+        raise OSError(f"{target.name} stopped at {received} of {total} bytes, run this again")
     partial.replace(target)
