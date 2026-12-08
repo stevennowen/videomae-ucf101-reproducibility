@@ -18,9 +18,9 @@ The target paper is Tong et al., [VideoMAE](https://arxiv.org/abs/2203.12602) (N
 
 ```
 notebooks/videomae_ucf101.ipynb   runs everything
-src/                              download, data, models, probing, pre-training, plots and PDF
+src/                              download, data, models, probing, pre-training and plots
 results/                          tables and figures written by the notebook
-report.pdf                        the report, built from report.md
+report.pdf                        the report
 ```
 
 ## Requirements
@@ -54,14 +54,6 @@ The first run downloads UCF101 and the official split lists into `data/`, and th
 Keep the laptop plugged in, turn off sleep and close other heavy programs. Features are cached in `cache/`, so an interrupted run does not repeat finished extraction. Delete `cache/` after changing the preprocessing code.
 
 Set `RUN_FULL_UCF101 = False` to skip the 101-class comparison, which is the slowest part. If the GPU runs out of memory, lower `batch_size` or `surrogate_batch_size` in `src/config.py`.
-
-## Report
-
-After editing `report.md`, rebuild the PDF from the project folder.
-
-```powershell
-python -m src.report
-```
 
 ## Reproducibility
 
