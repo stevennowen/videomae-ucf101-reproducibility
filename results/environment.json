@@ -1,0 +1,13 @@
+{
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch": "2.13.0+cu130",
+  "torch_cuda": "13.0",
+  "transformers": "5.17.0",
+  "numpy": "2.4.6",
+  "opencv": "5.0.0",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "vram_gb": 7.96,
+  "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Mar__2_21:54:11_Pacific_Standard_Time_2026\nCuda compilation tools, release 13.2, V13.2.51\nBuild cuda_13.2.r13.2/compiler.37434383_0",
+  "free_disk_gb": 94.3
+}

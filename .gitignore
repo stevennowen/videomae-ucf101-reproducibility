@@ -1,0 +1,11 @@
+data/
+cache/
+results/smoke/
+*.pt
+*.pth
+*.onnx
+*.npz
+*.zip
+*.rar
+__pycache__/
+.ipynb_checkpoints/

@@ -1,0 +1,11 @@
+class,clip_zeroshot,videomae_k400,videomae_ssl
+Billiards,100.0,100.0,100.0
+BodyWeightSquats,10.0,96.67,78.89
+JumpRope,84.21,100.0,44.74
+JumpingJack,5.41,98.2,93.69
+Lunges,72.97,95.5,80.18
+PlayingGuitar,100.0,100.0,86.05
+PlayingPiano,100.0,100.0,100.0
+Surfing,100.0,100.0,100.0
+TaiChi,100.0,97.62,95.24
+Typing,100.0,100.0,96.12

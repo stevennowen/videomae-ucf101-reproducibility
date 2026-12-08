@@ -1,0 +1,4 @@
+schedule,videos,epochs,days_on_this_gpu
+"Kinetics-400, 800 epochs (paper default)",240000,800,47.7
+"Kinetics-400, 1600 epochs (released checkpoint)",240000,1600,95.3
+"UCF101, 3200 epochs",9537,3200,7.6

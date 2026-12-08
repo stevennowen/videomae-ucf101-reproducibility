@@ -1,0 +1,6 @@
+setting,top1
+"Paper, Kinetics-400 pre-training, end-to-end fine-tuning",96.1
+"Paper, UCF101 pre-training, end-to-end fine-tuning",91.3
+"Ours, clip_zeroshot",70.37
+"Ours, videomae_k400",96.88
+"Ours, videomae_ssl",72.98

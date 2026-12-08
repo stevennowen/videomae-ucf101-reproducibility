@@ -1,0 +1,4 @@
+model,top1,motion,appearance,top1_std,motion_std,appearance_std
+random_init,47.81,24.66,70.42,1.95,1.81,2.22
+surrogate,48.74,24.68,72.32,3.59,4.6,2.36
+videomae_ssl,87.11,78.55,96.43,0.4,1.66,0.79
